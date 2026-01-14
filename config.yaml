@@ -1,0 +1,96 @@
+# スクレイピングボット設定ファイル
+
+# 基本設定
+app:
+  name: "Web Scraping Bot"
+  version: "1.0.0"
+  batch_size: 100  # 処理件数単位
+
+# 対象サイト設定
+target:
+  base_url: "https://biz-maps.com/s/b-inds"
+  start_page: 1
+  wait_time: 1.0  # リクエスト間隔（秒）
+  timeout: 30     # タイムアウト（秒）
+  retry_count: 3  # リトライ回数
+
+# データ抽出設定
+selectors:
+  # 企業情報はテーブル形式で格納されている
+  company_table: "table"  # 企業ごとのテーブル
+  company_name: ".results__name"  # 企業名
+  company_description: "p"  # 企業概要（p要素から企業名を含む長文を抽出）
+  industry: "tr th:contains('業種') + td"
+  address: "tr th:contains('住所') + td" 
+  established_year: "tr th:contains('設立年度') + td"
+  representative: "tr th:contains('代表者') + td"
+  capital: "tr th:contains('資本金') + td"
+  tags: "tr th:contains('オリジナルタグ') + td"
+
+# 外部API設定
+api:
+  google_search:
+    api_key: ""  # 環境変数 GOOGLE_API_KEY から取得
+    search_engine_id: ""  # 環境変数 GOOGLE_SEARCH_ENGINE_ID から取得
+    max_results: 10
+
+# 出力設定
+output:
+  directory: "./output"
+  file_prefix: "output"
+  encoding: "utf-8-sig"  # BOM付きUTF-8
+  csv_headers:
+    - "企業名"
+    - "業種"
+    - "住所"
+    - "売上"
+    - "従業員数"
+    - "設立年度"
+    - "代表者名"
+    - "資本金"
+    - "オリジナルタグ"
+    - "企業概要"
+    - "お問い合わせフォーム"
+    - "営業メール"
+    - "ページ番号"
+
+# ログ設定
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "./logs/scraper.log"
+  max_bytes: 10485760  # 10MB
+  backup_count: 5
+
+# API設定
+api:
+  google_search:
+    api_key: ""  # 環境変数から取得
+    search_engine_id: ""  # 環境変数から取得
+  gemini:
+    api_key: ""  # 環境変数 GEMINI_API_KEY から取得
+    model: "gemini-2.0-flash-exp"
+    rate_limit_seconds: 1.0
+  openai:
+    api_key: ""  # 環境変数 OPENAI_API_KEY から取得
+    model: "gpt-4o"
+    rate_limit_seconds: 1.0
+
+# メールテンプレート設定
+email:
+  default_template: "automation"  # デフォルトテンプレート (automation or assessment)
+  available_templates:
+    - automation  # 業務自動化提案メール
+    - assessment  # 無料診断案内メール
+
+# クロール設定
+crawl:
+  max_pages_per_site: 10
+  contact_keywords:
+    - "お問い合わせ"
+    - "contact"
+    - "コンタクト"
+    - "問い合わせ"
+    - "連絡先"
+  email_pattern: "[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}"
+  summary_max_chars: 200
