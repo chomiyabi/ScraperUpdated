@@ -2,6 +2,25 @@
 
 企業情報を自動収集するWebスクレイピングボットです。指定されたWebサイトから企業情報を抽出し、外部APIを活用して追加情報を付与し、CSV形式で保存します。
 
+## クイックスタート
+
+初めて使用する場合は、[SETUP_GUIDE.md](./SETUP_GUIDE.md)を参照してください。
+
+```bash
+# 1. リポジトリをクローン
+git clone https://github.com/chomiyabi/ScraperUpdated.git
+cd ScraperUpdated
+
+# 2. 依存関係をインストール
+pip install -r requirements.txt
+
+# 3. 環境変数を設定（.envファイルを作成）
+# 詳細は SETUP_GUIDE.md を参照
+
+# 4. 実行
+python main.py --help
+```
+
 ## 現在の実装状況
 
 ### ✅ Phase 1: プロジェクト基盤構築（完了）
@@ -27,33 +46,47 @@
 
 ## インストール
 
-1. 必要なライブラリのインストール:
+**初めて使用する場合は、詳細なセットアップガイド [SETUP_GUIDE.md](./SETUP_GUIDE.md) を参照してください。**
+
+### 基本的なセットアップ手順
+
+1. **リポジトリのクローン**
+```bash
+git clone https://github.com/chomiyabi/ScraperUpdated.git
+cd ScraperUpdated
+```
+
+2. **依存関係のインストール**
 ```bash
 pip install -r requirements.txt
 ```
 
-2. 環境変数の設定:
+3. **環境変数の設定**
+
+`.env`ファイルを作成して、必要なAPIキーを設定します：
+
 ```bash
 # .envファイルを作成
 touch .env
-
-# .envファイルを編集してAPIキーを設定
-# 以下の環境変数を設定してください：
-# - GOOGLE_API_KEY: Google Search API キー
-# - GOOGLE_SEARCH_ENGINE_ID: Google Search Engine ID
-# - GEMINI_API_KEY: Gemini API キー（第一選択のAI API）
-# - OPENAI_API_KEY: OpenAI API キー（フォールバック用）
-# - LOG_LEVEL: ログレベル（オプション、デフォルト: INFO）
 ```
 
-.envファイルの例:
+`.env`ファイルの例:
 ```bash
+# Google Search API 設定（オプション）
 GOOGLE_API_KEY=your_google_api_key_here
 GOOGLE_SEARCH_ENGINE_ID=your_search_engine_id_here
+
+# Gemini API 設定（AIメール生成機能用）
 GEMINI_API_KEY=your_gemini_api_key_here
+
+# OpenAI API 設定（フォールバック用、オプション）
 OPENAI_API_KEY=your_openai_api_key_here
+
+# ログレベル設定（オプション）
 LOG_LEVEL=INFO
 ```
+
+**APIキーの取得方法は [SETUP_GUIDE.md](./SETUP_GUIDE.md) を参照してください。**
 
 ## 使用方法
 
@@ -274,6 +307,30 @@ logger.error("エラーログ")
 
 ### 環境変数
 `.env`ファイルまたはシステム環境変数で設定：
-- `GOOGLE_API_KEY`: Google Search API キー
-- `GOOGLE_SEARCH_ENGINE_ID`: 検索エンジンID
+- `GOOGLE_API_KEY`: Google Search API キー（オプション）
+- `GOOGLE_SEARCH_ENGINE_ID`: 検索エンジンID（オプション）
+- `GEMINI_API_KEY`: Gemini API キー（AIメール生成機能用）
+- `OPENAI_API_KEY`: OpenAI API キー（フォールバック用、オプション）
 - `LOG_LEVEL`: ログレベル（DEBUG, INFO, WARNING, ERROR, CRITICAL）
+
+詳細は [SETUP_GUIDE.md](./SETUP_GUIDE.md) を参照してください。
+
+## 他の人への共有方法
+
+このプロジェクトを他の人に共有する場合：
+
+1. **GitHubリポジトリのURLを共有**
+   ```
+   https://github.com/chomiyabi/ScraperUpdated
+   ```
+
+2. **共有する人に以下を伝える**
+   - リポジトリをクローンする方法
+   - 依存関係のインストール方法
+   - 環境変数の設定方法（APIキーの取得方法を含む）
+   - 基本的な使用方法
+
+3. **推奨ドキュメント**
+   - [SETUP_GUIDE.md](./SETUP_GUIDE.md) - 詳細なセットアップ手順
+   - [README.md](./README.md) - プロジェクトの概要と使用方法
+   - [Spec.md](./Spec.md) - 仕様書（開発者向け）
