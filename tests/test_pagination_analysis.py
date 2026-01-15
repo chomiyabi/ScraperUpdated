@@ -4,7 +4,10 @@
 
 import sys
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).parent))
+import sys
+from pathlib import Path
+# プロジェクトルートをパスに追加（tests/から親ディレクトリを参照）
+sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from bs4 import BeautifulSoup
 from src.http_client import get_http_client

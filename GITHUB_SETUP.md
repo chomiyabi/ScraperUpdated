@@ -137,6 +137,12 @@ git remote add origin https://github.com/ORGANIZATION_NAME/ScraperUpdated.git
 ### ソースコード
 - `src/` - すべてのソースコード
 
+### テスト・デバッグスクリプト
+- `tests/` - 開発時のテスト・デバッグスクリプト
+  - `test_*.py` - 各種機能のテストスクリプト
+  - `debug_*.py` - デバッグ用スクリプト
+  - `quick_*.py` - クイックテストスクリプト
+
 ### ドキュメント
 - `README.md` - メインドキュメント
 - `Spec.md` - 仕様書
@@ -145,9 +151,6 @@ git remote add origin https://github.com/ORGANIZATION_NAME/ScraperUpdated.git
 - `EMAIL_TEMPLATE_GUIDE.md` - メールテンプレートガイド
 - `AI_EMAIL_SETUP.md` - AIメール機能セットアップ
 - `MULTI_AI_SETUP.md` - マルチAI機能セットアップ
-
-### テストファイル
-- `test_*.py` - すべてのテストファイル
 
 ### スクリプト
 - `setup_*.sh` - セットアップスクリプト

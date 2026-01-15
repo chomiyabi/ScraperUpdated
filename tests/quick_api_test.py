@@ -3,7 +3,8 @@ API連携の簡単テスト
 """
 import sys
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).parent))
+# プロジェクトルートをパスに追加（tests/から親ディレクトリを参照）
+sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from src.api_client import get_external_api_enricher
 

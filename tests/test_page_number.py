@@ -5,8 +5,8 @@
 import sys
 import os
 
-# プロジェクトのルートディレクトリをパスに追加
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+# プロジェクトのルートディレクトリをパスに追加（tests/から親ディレクトリを参照）
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from src.pagination import PaginationManager, BatchProcessor
 from src.csv_writer import get_csv_writer

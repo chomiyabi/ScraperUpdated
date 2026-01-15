@@ -185,6 +185,11 @@ ScraperUpdated/
 │   ├── __init__.py
 │   ├── config_manager.py  # 設定管理
 │   └── logger.py         # ログ管理
+├── tests/               # テスト・デバッグスクリプト
+│   ├── __init__.py
+│   ├── test_*.py        # 各種テストスクリプト
+│   ├── debug_*.py       # デバッグ用スクリプト
+│   └── quick_*.py       # クイックテストスクリプト
 ├── logs/
 │   └── scraper.log      # ログファイル
 ├── output/              # 出力ディレクトリ

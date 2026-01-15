@@ -8,8 +8,8 @@ import sys
 import os
 import time
 
-# プロジェクトルートをPythonパスに追加
-sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+# プロジェクトルートをPythonパスに追加（tests/から親ディレクトリを参照）
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from src.scraper import BasicScraper
 from src.data_extractor import get_data_extractor

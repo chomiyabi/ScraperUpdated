@@ -8,7 +8,8 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 # プロジェクトルートをパスに追加
-project_root = Path(__file__).parent
+# プロジェクトルートをパスに追加（tests/から親ディレクトリを参照）
+project_root = Path(__file__).parent.parent
 sys.path.insert(0, str(project_root))
 
 from src.http_client import get_http_client

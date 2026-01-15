@@ -8,6 +8,9 @@ Gemini API の接続と営業メール生成機能をテストする。
 
 import os
 import sys
+from pathlib import Path
+# プロジェクトルートをパスに追加（tests/から親ディレクトリを参照）
+sys.path.insert(0, str(Path(__file__).parent.parent))
 from src.gemini_client import GeminiAPIClient
 from src.email_template_manager import EmailTemplateManager
 

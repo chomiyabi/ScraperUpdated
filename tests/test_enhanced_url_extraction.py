@@ -7,8 +7,8 @@ Phase 5 Step 5.2の動作確認
 import sys
 import os
 
-# プロジェクトルートをPythonパスに追加
-sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+# プロジェクトルートをPythonパスに追加（tests/から親ディレクトリを参照）
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from src.company_detail_extractor import get_company_detail_extractor
 from src.http_client import get_http_client

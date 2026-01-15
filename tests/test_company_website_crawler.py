@@ -7,8 +7,8 @@ Phase 6 Step 6.1の動作確認
 import sys
 import os
 
-# プロジェクトルートをPythonパスに追加
-sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+# プロジェクトルートをPythonパスに追加（tests/から親ディレクトリを参照）
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from src.company_website_crawler import get_company_website_crawler
 from src.data_extractor import get_data_extractor

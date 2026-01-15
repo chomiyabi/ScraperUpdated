@@ -4,7 +4,8 @@
 
 import sys
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).parent))
+# プロジェクトルートをパスに追加（tests/から親ディレクトリを参照）
+sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from src.config_manager import get_config
 from src.logger import setup_logging, get_logger
